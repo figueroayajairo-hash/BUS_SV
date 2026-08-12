@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Permisos</title>
+  <link rel="stylesheet" href="../css/permisos.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="back" onclick="volver()">←</span>
+    <h2 data-i18n="permisos_titulo">Permisos</h2>
+  </div>
+
+  <!-- LISTA -->
+  <div class="list">
+
+    <div class="item">
+      <div>
+        <div class="permission-header">
+          <p data-i18n="permisos_ubicacion">Ubicación</p>
+          <span class="badge critical" data-i18n="permisos_critico">Crítico</span>
+        </div>
+        <p class="description" data-i18n="permisos_ubicacion_desc">Necesaria para mostrar viajes cercanos y precisión</p>
+        <span id="estado-ubicacion" data-i18n="permisos_inactivo">Inactivo</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="ubicacion" onchange="cambiarEstado('ubicacion', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="permission-header">
+          <p data-i18n="permisos_notificaciones">Notificaciones</p>
+          <span class="badge recommended" data-i18n="permisos_recomendado">Recomendado</span>
+        </div>
+        <p class="description" data-i18n="permisos_notificaciones_desc">Para recibir alertas y actualizaciones importantes</p>
+        <span id="estado-notificaciones" data-i18n="permisos_inactivo">Inactivo</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="notificaciones" onchange="cambiarEstado('notificaciones', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="permission-header">
+          <p data-i18n="permisos_microfono">Micrófono</p>
+          <span class="badge optional" data-i18n="permisos_opcional">Opcional</span>
+        </div>
+        <p class="description" data-i18n="permisos_microfono_desc">Para llamadas de voz y comunicación en tiempo real</p>
+        <span id="estado-microfono" data-i18n="permisos_inactivo">Inactivo</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="microfono" onchange="cambiarEstado('microfono', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="permission-header">
+          <p data-i18n="permisos_camara">Cámara</p>
+          <span class="badge optional" data-i18n="permisos_opcional">Opcional</span>
+        </div>
+        <p class="description" data-i18n="permisos_camara_desc">Para videollamadas y verificación de identidad</p>
+        <span id="estado-camara" data-i18n="permisos_inactivo">Inactivo</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="camara" onchange="cambiarEstado('camara', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="permission-header">
+          <p data-i18n="permisos_calendario">Calendario</p>
+          <span class="badge optional" data-i18n="permisos_opcional">Opcional</span>
+        </div>
+        <p class="description" data-i18n="permisos_calendario_desc">Para sincronizar eventos y recordatorios</p>
+        <span id="estado-calendario" data-i18n="permisos_inactivo">Inactivo</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="calendario" onchange="cambiarEstado('calendario', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="permission-header">
+          <p data-i18n="permisos_internet">Conexión a internet</p>
+          <span class="badge critical" data-i18n="permisos_critico">Crítico</span>
+        </div>
+        <p class="description" data-i18n="permisos_internet_desc">Requerida para todas las funciones de la aplicación</p>
+        <span id="estado-internet" data-i18n="permisos_inactivo">Inactivo</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="internet" onchange="cambiarEstado('internet', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- BOTÓN RESTAURAR -->
+  <div class="footer">
+    <button class="restore-btn" onclick="mostrarConfirmacion()" data-i18n="permisos_restaurar">
+      ↻ Restaurar predeterminados
+    </button>
+  </div>
+
+  <!-- SECCIÓN DE INFORMACIÓN Y RECOMENDACIONES -->
+  <div class="info-section">
+    <div class="info-header">
+      <h4 data-i18n="permisos_recomendaciones">💡 Recomendaciones de Seguridad</h4>
+    </div>
+    <div class="info-content">
+      <p class="info-tip">
+        <strong data-i18n="permisos_ubicacion_rec">Ubicación e Internet:</strong> <span data-i18n="permisos_ubicacion_rec_desc">Son críticos para el funcionamiento de la aplicación.</span>
+      </p>
+      <p class="info-tip">
+        <strong data-i18n="permisos_notificaciones_rec">Notificaciones:</strong> <span data-i18n="permisos_notificaciones_rec_desc">Recomendamos activarla para no perder actualizaciones importantes.</span>
+      </p>
+      <p class="info-tip">
+        <strong data-i18n="permisos_privacidad">Privacidad:</strong> <span data-i18n="permisos_privacidad_desc">Solo activa permisos que necesites. Revisa regularmente esta configuración.</span>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL DE CONFIRMACIÓN -->
+<div id="modalConfirmacion" class="modal hidden">
+  <div class="modal-content">
+    <h3 data-i18n="permisos_modal_titulo">Restaurar predeterminados</h3>
+    <p data-i18n="permisos_modal_desc">¿Desactivas todos los permisos a sus valores por defecto?</p>
+    <div class="modal-buttons">
+      <button class="btn-cancel" onclick="cerrarModal()" data-i18n="permisos_cancelar">Cancelar</button>
+      <button class="btn-confirm" onclick="restaurarPermisos()" data-i18n="permisos_restaurar_btn">Restaurar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICACIÓN -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/permisos.js"></script>
+<script>
+  applyTranslations();
+</script>
+</body>
+</html>

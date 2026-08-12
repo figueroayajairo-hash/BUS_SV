@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESBUS</title>
+    <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Mapa de fondo -->
+    <div id="map"></div>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <button id="backBtn"></button>
+        
+        </button>
+        <div class="brand">
+            <span class="brand__logo">ESBUS</span>
+        </div>
+        <div class="search-bar">
+            <div class="input-wrapper">
+                <input id="origin" type="text" placeholder="Parada de autobús de origen" autocomplete="off">
+                <div id="originSuggestions" class="suggestions-list" aria-live="polite"></div>
+            </div>
+            <div class="input-wrapper">
+                <input id="destination" type="text" placeholder="Destino" autocomplete="off">
+                <div id="destinationSuggestions" class="suggestions-list" aria-live="polite"></div>
+            </div>
+            <button id="searchBtn" type="button">🔍</button>
+            <button id="historyBtn" type="button">📋 Historial</button>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <button id="menuBtn" class="iconBtn" title="Menú" type="button">
+            <span class="icon icon-menu" aria-hidden="true"></span>
+        </button>
+    </header>
+
+    <!-- Overlay del menú lateral -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <!-- Panel lateral -->
+    <nav id="sidePanel" class="side-panel" aria-label="Menú de usuario">
+        <button id="closePanelBtn" class="side-panel__close" type="button" aria-label="Cerrar menú">✕</button>
+
+        <div class="side-panel__profile">
+            <div class="side-panel__avatar">
+                <span class="icon-user" aria-hidden="true">👤</span>
+            </div>
+            <div class="side-panel__profile-info">
+                <span class="side-panel__name">Jonathan</span>
+                <span class="side-panel__subtitle">Pasajero frecuente</span>
+            </div>
+        </div>
+
+        <ul class="side-panel__menu">
+            <li>
+                <button class="side-panel__item" id="menuEstadisticas" type="button">
+                    <span class="side-panel__item-icon">📈</span>
+                    Estadísticas
+                </button>
+            </li>
+            <li>
+                <button class="side-panel__item" id="menuAjustes" type="button">
+                    <span class="side-panel__item-icon">⚙️</span>
+                    Ajustes
+                </button>
+            </li>
+            <li>
+                <button class="side-panel__item" id="menuMisRutas" type="button">
+                    <span class="side-panel__item-icon">🗺️</span>
+                    Mis rutas
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido superpuesto al mapa -->
+    <main class="map-overlay">
+
+        <!-- Alerta de riesgo (oculta por defecto) -->
+        <div class="alert hidden" id="delayAlert">
+            <button class="alert__close" id="closeAlert" type="button"></button>
+        </div>
+
+        <!-- Panel de información de ruta (oculto por defecto) -->
+        <section class="routes hidden" id="infoPanel" aria-label="Información de la ruta">
+            <article class="route-card">
+                <div class="route-card__header">
+                    <div class="route-card__title">
+                        <div class="route-card__tag" id="panelTag">Punto seleccionado</div>
+                    </div>
+                    <button class="route-card__close" id="closeInfoPanel" type="button" aria-label="Cerrar panel">×</button>
+                </div>
+
+                <div class="route-card__body">
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Punto seleccionado</div>
+                        <div class="route-card__value" id="infoCoords">--</div>
+                    </div>
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Origen</div>
+                        <div class="route-card__value" id="infoStartPoint">--</div>
+                    </div>
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Destino</div>
+                        <div class="route-card__value" id="infoEndPoint">--</div>
+                    </div>
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Tiempo restante</div>
+                        <div class="route-card__value" id="infoTime">--</div>
+                    </div>
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Distancia total</div>
+                        <div class="route-card__value" id="infoDistance">--</div>
+                    </div>
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Tráfico</div>
+                        <div class="route-card__value" id="infoTraffic">--</div>
+                    </div>
+                    <div class="route-card__panel">
+                        <div class="route-card__label">Clima</div>
+                        <div class="route-card__value" id="infoWeather">--</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- Panel de historial -->
+    <div id="historyPanel" class="history-panel hidden"></div>
+
+    <script src="http://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="../js/java.js"></script>
+</body>
+</html>

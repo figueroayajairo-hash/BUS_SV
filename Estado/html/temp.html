@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESBUS — Comparador de opciones</title>
+  <!-- Estilos de Leaflet para el Mapa -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="../css/temp.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button class="back-btn" type="button" id="backHome" aria-label="Volver a la pantalla principal">←</button>
+        <button class="refresh-action-btn" type="button" id="refreshCompBtn">🔄 Actualizar</button>
+        <!-- Nuevo botón para alternar vistas -->
+        <button class="view-toggle-btn" type="button" id="toggleViewBtn">🗺️ Ver Mapa</button>
+      </div>
+      <h1>ESBUS</h1>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>EN VIVO</span>
+      </div>
+    </header>
+
+    <main class="panel">
+      <div class="headline">
+        <p class="eyebrow">🧠 ¿Qué bus tomás? — Comparador de opciones</p>
+        <p class="hero-text">Comparación en tiempo real · Desde Parque Central · <span id="currentTime" role="status" aria-live="polite">Ahora --:-- --</span></p>
+      </div>
+
+      <!-- Contenedor de las Tarjetas (Vista Lista) -->
+      <section class="cards-grid" id="comparisonGrid"></section>
+
+      <!-- Nuevo Contenedor del Mapa (Vista Mapa - oculto por defecto) -->
+      <section id="mapContainer" class="map-hidden">
+        <div id="liveMap"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Script de Leaflet para el Mapa -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/temp.js"></script>
+</body>
+</html>

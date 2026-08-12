@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESBUS - Estadísticas</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <main class="stats-page">
+        <header class="stats-header">
+            <div>
+                <p class="stats-period">Esta semana</p>
+                <h1>Estadísticas</h1>
+            </div>
+            <button class="back-button">← Regresar al mapa</button>
+        </header>
+
+        <section class="overview-cards">
+            <article class="metric-card metric-card-blue">
+                <div class="card-title">Viajes</div>
+                <div class="card-value" id="tripsCount">0</div>
+                <div class="card-subtext" id="tripsDelta">↑ +0 vs semana pasada</div>
+            </article>
+            <article class="metric-card metric-card-purple">
+                <div class="card-title">Km recorridos</div>
+                <div class="card-value" id="kmCount">0.0</div>
+                <div class="card-subtext" id="kmSubtext">+0 km vs semana pasada</div>
+            </article>
+            <article class="metric-card metric-card-orange">
+                <div class="card-title">Tarifa total</div>
+                <div class="card-value" id="totalFare">$0.00</div>
+                <div class="card-subtext" id="fareSubtext">+$0.00 vs semana pasada</div>
+            </article>
+        </section>
+
+        <section class="chart-panel">
+            <div class="chart-header">
+                <div>
+                    <h2>Viajes por día</h2>
+                    <p class="chart-description">Comparación semanal en tiempo real</p>
+                </div>
+                <div class="chart-meta">Promedio 0.6</div>
+            </div>
+            <div id="dailyTripsChart" class="daily-trips-chart"></div>
+        </section>
+    </main>
+
+    <script src="../js/java.js"></script>
+</body>
+</html>

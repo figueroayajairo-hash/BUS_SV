@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Idiomas</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .lang-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-flag {
+      font-size: 22px;
+    }
+    .lang-check {
+      color: #00d4ff;
+      font-size: 20px;
+      font-weight: bold;
+      display: none;
+    }
+    .menu li.active-lang {
+      border-color: rgba(0, 212, 255, 0.4);
+      background: rgba(0, 212, 255, 0.07);
+    }
+    .menu li.active-lang .lang-check {
+      display: inline;
+    }
+    .menu li.active-lang .lang-flag {
+      filter: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="back" onclick="volver()">←</span>
+      <h2 data-i18n="idiomas_titulo">Idiomas</h2>
+    </div>
+    <p style="color: rgba(255,255,255,0.5); padding: 0 24px; margin: 16px 0 4px;" data-i18n="idiomas_desc">Selecciona el idioma de la aplicación.</p>
+    <ul class="menu" id="lang-menu">
+      <li onclick="cambiarIdioma('es')" id="lang-es">
+        <div class="lang-option">
+          <span class="lang-flag">🇪🇸</span>
+          <span data-i18n="idiomas_espanol">Español</span>
+        </div>
+        <span class="lang-check">✓</span>
+      </li>
+      <li onclick="cambiarIdioma('en')" id="lang-en">
+        <div class="lang-option">
+          <span class="lang-flag">🇺🇸</span>
+          <span data-i18n="idiomas_ingles">Inglés</span>
+        </div>
+        <span class="lang-check">✓</span>
+      </li>
+      <li onclick="cambiarIdioma('pt')" id="lang-pt">
+        <div class="lang-option">
+          <span class="lang-flag">🇧🇷</span>
+          <span data-i18n="idiomas_portugues">Portugués</span>
+        </div>
+        <span class="lang-check">✓</span>
+      </li>
+    </ul>
+  </div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/scripts.js"></script>
+  <script>
+    function marcarActivo() {
+      const lang = getLang();
+      document.querySelectorAll('#lang-menu li').forEach(li => li.classList.remove('active-lang'));
+      const el = document.getElementById('lang-' + lang);
+      if (el) el.classList.add('active-lang');
+    }
+
+    function cambiarIdioma(lang) {
+      setLang(lang);
+      applyTranslations();
+      marcarActivo();
+    }
+
+    // Al cargar
+    applyTranslations();
+    marcarActivo();
+  </script>
+</body>
+</html>

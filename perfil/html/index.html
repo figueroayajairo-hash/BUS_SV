@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajustes</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <span class="back" onclick="volver()">←</span>
+      <h2 data-i18n="ajustes_titulo">Ajustes</h2>
+    </div>
+
+    <ul class="menu">
+      <li onclick="editarPerfil()"><span data-i18n="ajustes_editar">Editar perfil</span> <span>👤</span></li>
+      <li onclick="calificarApp()"><span data-i18n="ajustes_calificar">Calificar la aplicación</span></li>
+      <li onclick="idiomas()"><span data-i18n="ajustes_idiomas">Idiomas</span></li>
+      <li onclick="historial()"><span data-i18n="ajustes_historial">Ver historial de viajes</span></li>
+      <li onclick="permisos()"><span data-i18n="ajustes_permisos">Permisos</span></li>
+      <li onclick="cerrarSesion()"><span data-i18n="ajustes_cerrar">Cerrar sesión</span></li>
+    </ul>
+  </div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/scripts.js"></script>
+  <script>
+    applyTranslations();
+  </script>
+</body>
+</html>

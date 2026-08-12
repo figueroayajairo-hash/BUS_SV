@@ -1,0 +1,109 @@
+/* Pantalla completa */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+}
+
+/* Contenedor */
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: white;
+  padding: 20px 24px;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.header h2 {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.back {
+  cursor: pointer;
+  font-size: 32px;
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 0;
+}
+
+.back:hover {
+  color: #00d4ff;
+  transform: translateX(-8px);
+  text-shadow: 0 0 12px rgba(0,212,255,0.4);
+}
+
+.back:active {
+  transform: translateX(-4px) scale(0.95);
+}
+
+/* Menú con espacio */
+.menu {
+  list-style: none;
+  padding: 24px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Tarjetas modernas */
+.menu li {
+  background: rgba(255,255,255,0.04);
+  margin-bottom: 12px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Hover moderno */
+.menu li:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Efecto al hacer clic */
+.menu li:active {
+  transform: scale(0.98);
+}
+
+/* Iconos más visibles */
+.menu li span {
+  font-size: 20px;
+  margin-left: 12px;
+  transition: transform 0.2s ease;
+}
+
+.menu li:hover span {
+  transform: scale(1.15);
+}

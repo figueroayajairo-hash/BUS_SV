@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESBUS</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+
+<!-- Iconos -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- Botón regresar -->
+    <div class="top-bar">
+        <i class="fas fa-arrow-left"></i>
+    </div>
+
+    <!-- Título -->
+    <h2>¿A dónde vas hoy?</h2>
+
+    <!-- Buscador -->
+    <div class="buscador">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Buscar ruta...">
+    </div>
+
+    <!-- Botones ciudades -->
+    <div class="botones-ciudad">
+
+        <button onclick="filtrarCiudad('ahuachapan')">
+            Ahuachapán
+        </button>
+
+        <button onclick="filtrarCiudad('santaana')">
+            Santa Ana
+        </button>
+
+    </div>
+
+    <!-- Título rutas -->
+    <h3>Rutas Principales</h3>
+
+    <!-- Lista rutas -->
+    <div id="listaRutas">
+
+        <!-- Ruta 210 -->
+        <a href="../esbus/html/index.html" class="tarjeta ruta ahuachapan">
+
+            <div class="numero">
+                210
+            </div>
+
+            <div class="info">
+
+                <h4>Ahuachapán - Santa Ana</h4>
+
+                <p>
+                    Ahuachapán, Atiquizaya, Chalchuapa, Santa Ana
+                </p>
+
+                <div class="detalles">
+
+                    <span>
+                        ⏱ 1.30 hr
+                    </span>
+
+                    <span>
+                        🚩 42 paradas
+                    </span>
+
+                    <span>
+                        $0.50
+                    </span>
+
+                </div>
+
+                <small>
+                    Próximo: 15 min 🚍
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- Ruta 214 -->
+        <a href="../esbus/html/map_214.html" class="tarjeta ruta santa ana">
+
+            <div class="numero">
+                214
+            </div>
+
+            <div class="info">
+
+                <h4>Atiquizaya - Santa Ana</h4>
+
+                <p>
+                    Atiquizaya, Chalchuapa, Santa Ana
+                </p>
+
+                <div class="detalles">
+
+                    <span>
+                        ⏱ 1 hr 15 min
+                    </span>
+
+                    <span>
+                        🚩 12 paradas
+                    </span>
+
+                    <span>
+                        $0.45
+                    </span>
+
+                </div>
+
+                <small>
+                    Próximo: 15 min 🚍
+                </small>
+
+            </div>
+
+        </a>
+
+    </div>
+
+       <!-- Ruta 201 -->
+        <a href="../esbus/html/tudo.html" class="tarjeta ruta santa sana">
+
+            <div class="numero">
+                201
+            </div>
+
+            <div class="info">
+
+                <h4>Santa Ana - San Salvador</h4>
+
+                <p>
+                   Santa Ana, El Congo, Coatepeque, San Andrés y Santa Tecla, San Salvador
+                </p>
+
+                <div class="detalles">
+
+                    <span>
+                        ⏱ 1 hr 30 hr
+                    </span>
+
+                    <span>
+                        🚩 18 paradas
+                    </span>
+
+                    <span>
+                        $1.00
+                    </span>
+
+                </div>
+
+                <small>
+                    Próximo: 5-10 min 🚍
+                </small>
+
+            </div>
+
+        </a>
+
+</div>
+
+<script src="../js/java.js"></script>
+
+</body>
+</html>

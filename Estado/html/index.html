@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ESBUS - Estado de Paradas</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <button class="back-btn" type="button" onclick="window.location.href='../../esbus/html/index.html'">&#8592;</button>
+    <h1 class="brand">ESBUS</h1>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span class="live-text">EN VIVO</span>
+    </div>
+  </header>
+
+  <div class="title-bar">
+    <div class="title-icon">🚌</div>
+    <div>
+      <h2 class="section-title">Estado de paradas en tiempo real</h2>
+      <p class="last-update" id="lastUpdate" role="status" aria-live="polite">Última actualización: hace 2 min · 08:31 AM</p>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <div class="search-group">
+      <label for="searchInput" class="sr-only">Buscar parada o ruta</label>
+      <input id="searchInput" type="search" placeholder="Buscar parada o ruta..." aria-label="Buscar parada o ruta" />
+      <button id="refreshBtn" class="btn-secondary" aria-label="Actualizar información">Refrescar ahora</button>
+    </div>
+    <div class="filter-group" id="filterGroup" role="group" aria-label="Filtros de estado">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-btn" data-filter="normal" aria-pressed="false">Normal</button>
+      <button type="button" class="filter-btn" data-filter="warning" aria-pressed="false">Advertencia</button>
+      <button type="button" class="filter-btn" data-filter="danger" aria-pressed="false">Peligro</button>
+      <button type="button" class="filter-btn" data-filter="incident" aria-pressed="false">Incidencias</button>
+    </div>
+  </div>
+
+  <div class="notifications-bar" id="notificationsBar" hidden role="status" aria-live="polite">
+    <span id="notificationText"></span>
+    <button id="viewIncidentsBtn" class="alert-action" aria-label="Ver paradas con incidencia">Ver incidencias</button>
+  </div>
+
+  <main class="stops-grid" id="stopsGrid">
+    </main>
+
+  <div class="footer">
+    <a href="temp.html" class="footer-link" aria-label="Ver opciones de comparación">Ver opciones →</a>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar perfil</title>
+  <link rel="stylesheet" href="../css/perfil.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="profile-card">
+    <div class="header">
+      <span class="back" onclick="irAjustes()">←</span>
+      <div class="title-group">
+        <h2 data-i18n="perfil_titulo">Editar perfil</h2>
+        <span class="subtitle" data-i18n="perfil_subtitulo">Actualiza tu cuenta con la información más reciente</span>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <aside class="sidebar">
+        <div class="photo-card">
+          <div class="photo-ring">
+            <img id="profilePic" src="https://via.placeholder.com/120" alt="Foto">
+          </div>
+          <input type="file" id="fileInput" name="foto_perfil" accept="image/*" hidden>
+          <label for="fileInput" class="upload-button" data-i18n="perfil_cambiar_foto">Cambiar foto</label>
+        </div>
+
+        <div class="meta-card">
+          <span class="meta-label" data-i18n="perfil_estado_label">Estado</span>
+          <strong data-i18n="perfil_estado_valor">Perfil activo</strong>
+          <p data-i18n="perfil_estado_desc">Tu cuenta está configurada y lista para usarse. Mantén tus datos actualizados.</p>
+        </div>
+      </aside>
+
+      <section class="details-panel">
+        <div class="section-header">
+          <div>
+            <h3 data-i18n="perfil_info_titulo">Información del usuario</h3>
+            <p data-i18n="perfil_info_desc">Revisa y edita los datos principales de tu perfil.</p>
+          </div>
+          <div class="badge" data-i18n="perfil_badge">Seguro</div>
+        </div>
+
+        <form class="form" action="../php/guardar.php" method="post" enctype="multipart/form-data">
+          <div class="field-block">
+            <label data-i18n="perfil_usuario">Usuario</label>
+            <input type="text" name="nombre_usuario" id="nombre" data-i18n-ph="perfil_usuario_ph" placeholder="Ingresa tu nombre">
+          </div>
+
+          <div class="field-group">
+            <div>
+              <label data-i18n="perfil_correo">Correo electrónico</label>
+              <input type="email" name="correo_electronico" id="correo" data-i18n-ph="perfil_correo_ph" placeholder="Ingresa tu correo">
+            </div>
+            <div>
+              <label data-i18n="perfil_password">Contraseña</label>
+              <div class="input-group">
+                <input type="password" name="contrasena" id="password" data-i18n-ph="perfil_password_ph" placeholder="Ingresa tu contraseña">
+                <span onclick="togglePassword()"></span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" data-i18n="perfil_guardar">Guardar cambios</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/perfil.js"></script>
+<script>
+  applyTranslations();
+</script>
+</body>
+</html>
